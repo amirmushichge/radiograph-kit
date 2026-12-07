@@ -1,0 +1,16 @@
+{
+  "_how": "Copy to foley.local.json in your object folder (it stays out of git) and point the files at your own samples. Slots: start and stop (the trigger), flash (every 3-frame flash image), burst (the first image of each flash burst), shot (the first frame after a burst), cut (other cuts), blink (two-frame white blinks in the orbit), orbit (the long turn starts), land (the orbit lands on the front view), strobe (each cut of the opening strobe cut). align 'peak' puts the loudest moment of the sample on the cue, 'start' its first sample. offset in seconds, db is the level, file may be a list (used in turn), only picks which cues of the slot get it (0-based), trim [from, to] in seconds cuts a long file.",
+  "library": "~/Samples",
+  "gain": 1.0,
+  "slots": {
+    "start": [{"file": "foley/key_turn.wav", "align": "peak", "offset": 0.0, "db": 0}],
+    "stop": [{"file": "foley/key_turn.wav", "align": "peak", "offset": 0.0, "db": -3}],
+    "flash": [{"file": ["camera/shutter_1.wav", "camera/shutter_2.wav"], "align": "start", "db": -2}],
+    "burst": [{"file": "whoosh/swish_short.wav", "align": "peak", "offset": -0.03, "db": -12}],
+    "shot": [{"file": "whoosh/whoosh_soft.wav", "align": "peak", "db": -12}],
+    "blink": [{"file": "camera/flash_pop.wav", "align": "start", "db": -6}],
+    "orbit": [{"file": "whoosh/flyby_long.wav", "align": "peak", "offset": 1.0, "db": -8}],
+    "land": [{"file": "mech/small_gears.wav", "align": "peak", "db": -14, "trim": [0, 0.8]}],
+    "strobe": [{"file": "camera/shutter_tick.wav", "align": "start", "db": -12}]
+  }
+}
